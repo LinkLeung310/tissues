@@ -2,7 +2,7 @@
 
 查电影有没有刀子。支持中英文片名搜索、按结论筛选和分享影片详情。
 
-[打开 GitHub Pages](https://linkleung310.github.io/kanpianqian/)
+[打开 GitHub Pages](https://linkleung310.github.io/tissues/)
 
 本站由 GitHub Pages 直接发布仓库根目录。页面脚本和片库在浏览器中运行。开发时可用静态服务器预览，例如 `python -m http.server 4178 --bind 127.0.0.1`。
 
