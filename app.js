@@ -3,7 +3,7 @@ import { featuredFilms } from "./featured.js?v=8";
 import { importedFilms } from "./imda.js";
 import { posterFor } from "./posters.js";
 import { readFilmId, selectFilms, urlForFilm } from "./search.js?v=4";
-import { verdicts } from "./verdicts.js?v=8";
+import { verdicts } from "./verdicts.js?v=9";
 
 const verdictLabels = {
   yes: "有刀子",
@@ -189,6 +189,30 @@ function searchResults(resetLimit = true) {
   }));
 }
 
+function renderVerdictSources(film) {
+  const panel = byId("verdict-sources");
+  const record = verdicts.get(film.id);
+  const reviews = record?.reviews ?? [];
+  const links = [
+    ...reviews.map((id, index) => [
+      reviews.length === 1 ? "豆瓣影评" : `豆瓣影评 ${index + 1}`,
+      `https://movie.douban.com/review/${id}/`,
+    ]),
+    ...(record?.sources ?? []),
+  ];
+  panel.open = false;
+  panel.hidden = links.length === 0;
+  byId("verdict-source-links").replaceChildren(...links.map(([label, url]) => {
+    const item = document.createElement("li");
+    const link = element("a", "verdict-source-link", label);
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    item.append(link);
+    return item;
+  }));
+}
+
 function showFilm(film, updateAddress) {
   activeFilm = film;
   byId("film-title").textContent = film.title;
@@ -198,6 +222,7 @@ function showFilm(film, updateAddress) {
   const verdict = byId("film-verdict");
   verdict.textContent = verdictLabels[status];
   verdict.dataset.status = status;
+  renderVerdictSources(film);
   shareAddress.hidden = true;
   copyAttempt++;
   resetCopyFeedback();

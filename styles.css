@@ -289,6 +289,10 @@ dialog::backdrop { background: rgb(36 23 20 / 52%); }
 #film-title { margin: 0 0 7px; font-size: clamp(1.38rem, 4.5vw, 2.35rem); overflow-wrap: anywhere; }
 #film-meta { margin: 0 0 12px; overflow-wrap: anywhere; line-height: 1.45; font-size: .9rem; }
 #film-verdict { margin: 1px 0 0; padding: 7px 11px; font-size: .89rem; }
+.verdict-sources { margin-bottom: 14px; color: var(--quiet); font-size: .82rem; }
+.verdict-sources summary { width: fit-content; padding: 4px 0; cursor: pointer; }
+.verdict-sources ul { display: flex; flex-wrap: wrap; gap: 6px 17px; margin: 6px 0 0; padding: 0; list-style: none; }
+.verdict-source-link { text-underline-offset: 3px; }
 .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding-top: 15px; border-top: 1px solid var(--border); }
 
 /* Adapted from UI Moments · Copy Button (MIT). */
