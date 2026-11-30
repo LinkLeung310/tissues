@@ -79,7 +79,7 @@ const international = [
   ["minecraft-movie", "我的世界大电影", "A Minecraft Movie", 2025, au + "minecraft-movie", { injury: "有轻度奇幻打斗。", language: "有轻度不雅用语。", fear: "部分场面可能吓到年幼儿童。" }],
   ["lilo-and-stitch-2025", "星际宝贝史迪奇", "Lilo & Stitch", 2025, au + "lilo-stitch-7", { injury: "有轻度暴力。" }, ["星际宝贝2025", "星际宝贝真人版"]],
   ["superman-2025", "超人", "Superman", 2025, au + "superman-7", { injury: "有暴力内容。" }, ["超人2025"]],
-  ["dragon-2025", "驯龙高手", "How to Train Your Dragon", 2025, au + "how-train-your-dragon-5", { fear: "有轻度险情。", injury: "有轻度暴力画面。" }, ["驯龙高手2025", "驯龙高手真人版"]],
+  ["dragon-2025", "驯龙高手", "How to Train Your Dragon", 2025, au + "how-train-your-dragon-5", { fear: "有轻度险情。", injury: "有轻度暴力画面。" }, ["新·驯龙高手", "驯龙高手2025", "驯龙高手真人版"]],
   ["the-odyssey", "奥德赛", "The Odyssey", 2026, au + "odyssey-18", { injury: "有暴力场面。", language: "有不雅用语。" }],
   ["toy-story-5", "玩具总动员5", "Toy Story 5", 2026, au + "toy-story-5-1", { injury: "有很轻微的暴力内容。" }],
   ["project-hail-mary", "挽救计划", "Project Hail Mary", 2026, bbfc + "project-hail-mary-q29sbgvjdglvbjpwwc0xmtezmdq4", { fear: "有中等程度的威胁场面。", flashes: "参考版本注明有闪烁画面。" }],

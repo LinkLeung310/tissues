@@ -1,9 +1,9 @@
 import { films as originalFilms } from "./films.js";
-import { featuredFilms } from "./featured.js?v=5";
+import { featuredFilms } from "./featured.js?v=8";
 import { importedFilms } from "./imda.js";
 import { posterFor } from "./posters.js";
 import { readFilmId, selectFilms, urlForFilm } from "./search.js?v=4";
-import { verdicts } from "./verdicts.js?v=7";
+import { verdicts } from "./verdicts.js?v=8";
 
 const verdictLabels = {
   yes: "有刀子",
@@ -24,7 +24,16 @@ for (let i = 0; i < Math.max(chineseFilms.length, internationalFilms.length); i+
   if (chineseFilms[i]) films.push(chineseFilms[i]);
   if (internationalFilms[i]) films.push(internationalFilms[i]);
 }
-films.push(...importedFilms);
+films.push(...importedFilms.map((film) => {
+  const reviewedTitle = verdicts.get(film.id)?.reviewedTitle;
+  if (!reviewedTitle || reviewedTitle === film.title) return film;
+  return {
+    ...film,
+    title: reviewedTitle,
+    original: film.original || film.title,
+    aliases: [film.title, ...film.aliases],
+  };
+}));
 films.sort((a, b) => Number(verdicts.has(b.id)) - Number(verdicts.has(a.id)));
 
 const byId = (id) => document.getElementById(id);
