@@ -10,7 +10,7 @@
 
 含有新加坡资讯通信媒体发展局（IMDA）发布的 [Film Classification Database (2023 to 2025)](https://data.gov.sg/datasets/d_ee0231c767e05c37f61e01923df2e461/view) 数据，2026-11-29 从 data.gov.sg 获取，按 [Singapore Open Data Licence 1.0](https://data.gov.sg/open-data-licence) 整理。
 
-刀子结论优先参考豆瓣含剧透长评，也可依据公开剧本、发行方说明、剧情梗概或可复查的影评。[`verdicts.js`](./verdicts.js) 记录对应的影评编号和补充链接，影片详情可以展开查看。资料不足的影片显示「待核对」。
+刀子结论优先参考豆瓣含剧透长评，也可依据公开剧本、发行方说明、剧情梗概或可复查的影评。[`verdicts.js`](./verdicts.js) 记录对应的影评编号和补充链接。影片详情可以展开查看来源，并显示资料不足的原因。
 
 匹配到的海报直接显示 [MoviePosterDB 的网页预览](https://movieposterdb.com/embed/docs)，并附对应海报来源链接。
 

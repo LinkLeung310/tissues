@@ -3,12 +3,13 @@ import { featuredFilms } from "./featured.js?v=8";
 import { importedFilms } from "./imda.js";
 import { posterFor } from "./posters.js";
 import { readFilmId, selectFilms, urlForFilm } from "./search.js?v=4";
-import { verdicts } from "./verdicts.js?v=16";
+import { verdicts } from "./verdicts.js?v=17";
 
 const verdictLabels = {
   yes: "有刀子",
   no: "没有明显刀子",
   pending: "待核对",
+  unresolved: "资料不足",
 };
 
 const chineseFilms = [
@@ -34,7 +35,11 @@ films.push(...importedFilms.map((film) => {
     aliases: [film.title, ...film.aliases],
   };
 }));
-films.sort((a, b) => Number(verdicts.has(b.id)) - Number(verdicts.has(a.id)));
+const filmsWithVerdicts = new Set([...verdicts].filter(([, record]) =>
+  record.status === "yes" || record.status === "no"
+).map(([id]) => id));
+const unresolvedCount = verdicts.size - filmsWithVerdicts.size;
+films.sort((a, b) => Number(filmsWithVerdicts.has(b.id)) - Number(filmsWithVerdicts.has(a.id)));
 
 const byId = (id) => document.getElementById(id);
 const search = byId("title-search");
@@ -164,7 +169,8 @@ function searchResults(resetLimit = true) {
   hero.toggleAttribute("data-searching", Boolean(search.value.trim()));
   clear.hidden = !search.value;
   const count = shown.length > visible.length ? `显示 ${visible.length} / ${shown.length} 部` : `显示 ${shown.length} 部`;
-  byId("result-count").textContent = `${count} · 已核对 ${verdicts.size} / ${films.length} 部`;
+  const unresolved = unresolvedCount ? ` · ${unresolvedCount} 部资料不足` : "";
+  byId("result-count").textContent = `${count} · 已有结论 ${filmsWithVerdicts.size} / ${films.length} 部${unresolved}`;
   empty.hidden = shown.length !== 0;
   more.hidden = shown.length <= visible.length;
   for (const filter of filterList.querySelectorAll("button")) {
@@ -189,9 +195,12 @@ function searchResults(resetLimit = true) {
   }));
 }
 
-function renderVerdictSources(film) {
+function renderVerdictEvidence(film) {
   const panel = byId("verdict-sources");
   const record = verdicts.get(film.id);
+  const note = byId("film-verdict-note");
+  note.textContent = record?.verificationNote ?? "";
+  note.hidden = !note.textContent;
   const reviews = record?.reviews ?? [];
   const links = [
     ...reviews.map((id, index) => [
@@ -222,7 +231,7 @@ function showFilm(film, updateAddress) {
   const verdict = byId("film-verdict");
   verdict.textContent = verdictLabels[status];
   verdict.dataset.status = status;
-  renderVerdictSources(film);
+  renderVerdictEvidence(film);
   shareAddress.hidden = true;
   copyAttempt++;
   resetCopyFeedback();

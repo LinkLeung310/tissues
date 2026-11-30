@@ -7,8 +7,8 @@
   <meta name="description" content="查电影有没有刀子。只给结论，无剧透。">
   <title>要带纸巾吗？ · 查电影有没有刀子</title>
   <link rel="icon" href="./favicon.svg?v=6" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=9">
-  <script type="module" src="./app.js?v=16"></script>
+  <link rel="stylesheet" href="./styles.css?v=10">
+  <script type="module" src="./app.js?v=17"></script>
 </head>
 <body>
   <header class="site-header">
@@ -64,7 +64,7 @@
     </section>
     <section class="sources" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">判断依据</h2>
-      <p>优先参考豆瓣剧透长评，也查阅可复查的剧本、剧情梗概和影评。结论依据可在影片详情里展开，资料不足的影片标为「待核对」。</p>
+      <p>优先参考豆瓣剧透长评，也查阅可复查的剧本、剧情梗概和影评。影片详情可展开核对来源。资料不足的条目会注明原因。</p>
       <p>部分片名来自新加坡资讯通信媒体发展局（IMDA）的 <a href="https://data.gov.sg/datasets/d_ee0231c767e05c37f61e01923df2e461/view">电影分级开放数据</a>，于 2026-11-29 获取，按 <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence 1.0</a> 整理。</p>
     </section>
   </main>
@@ -86,6 +86,7 @@
           <p id="film-verdict" class="verdict"></p>
         </div>
       </div>
+      <p id="film-verdict-note" class="muted" hidden></p>
       <details id="verdict-sources" class="verdict-sources" hidden>
         <summary>核对来源（可能有剧透）</summary>
         <ul id="verdict-source-links"></ul>
