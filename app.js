@@ -3,7 +3,7 @@ import { featuredFilms } from "./featured.js?v=8";
 import { importedFilms } from "./imda.js";
 import { posterFor } from "./posters.js";
 import { readFilmId, selectFilms, urlForFilm } from "./search.js?v=4";
-import { verdicts } from "./verdicts.js?v=13";
+import { verdicts } from "./verdicts.js?v=14";
 
 const verdictLabels = {
   yes: "有刀子",
